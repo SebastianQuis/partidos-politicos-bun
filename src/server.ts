@@ -3,7 +3,8 @@ import type { WebSocketData } from "./types";
 
 import indexHtml from '../public/index.html';
 import { generateUuid } from "./utils/generate-uuid";
-import { handleMessage } from "./handlers/message.handler";
+import { handleGetParties, handleMessage } from "./handlers/message.handler";
+import { partyService } from "./services/party-service";
 
 export const createServer = () => {
 
@@ -27,8 +28,11 @@ export const createServer = () => {
         },
         websocket: {
             open(ws) {
-                // console.log(`WebSocket conectado ${ws.data.clientId}`)
+                console.log(`WebSocket conectado ${ws.data.clientId}`)
                 ws.subscribe(SERVER_CONFIG.DEFAULT_CHANNEL);
+
+                const stringParties = JSON.stringify(handleGetParties())
+                ws.send(stringParties)
             },
             message(ws, message: string) {
                 // console.log(`WebSocket message received ${ws.data.clientId}: ${message}`);

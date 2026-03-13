@@ -47,6 +47,7 @@ class PartyService {
         return this.partiesStore.remove(id);
     }
 
+
     incrementVotes(id: string): PartidoPolitico | null {
         const party = this.partiesStore.findById(id);
 

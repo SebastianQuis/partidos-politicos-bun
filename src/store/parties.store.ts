@@ -24,10 +24,14 @@ export class PartiesStore {
         this.state.parties.push(party);
     }
 
-    remove(id: string): boolean {
-        const lengthState = this.state.parties.length;
-        this.state.parties = this.state.parties.filter(party => party.id !== id);
-        return this.state.parties.length < lengthState;
+    remove(id: string): PartidoPolitico | null {
+        const party = this.state.parties.find(p => p.id === id);
+
+        if (!party) return null;
+
+        this.state.parties = this.state.parties.filter(p => p.id !== id);
+
+        return party;
     }
 
     reset(): void {
